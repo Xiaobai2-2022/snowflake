@@ -1,4 +1,3 @@
-
 class LLMError(Exception):
     """Base error for LLM client failures."""
 
