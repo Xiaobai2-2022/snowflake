@@ -91,6 +91,7 @@ def run_llm(
         choice = choices[0]
         if not isinstance(choice, dict):
             raise LLMInferenceError("Expected the first choice to be an object.")
+
         if choice.get("finish_reason") == "length":
             raise LLMInferenceError("LLM output reached the token limit.")
 
