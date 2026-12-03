@@ -1,5 +1,5 @@
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 import requests
 
@@ -10,32 +10,43 @@ from .error import LLMInferenceError, LLMRequestError, LLMValueError
 class LLMResponse:
     content: str
     reasoning: str | None = None
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    finish_reason: str | None = None
+    usage: dict[str, Any] = field(default_factory=dict)
+    elapsed_seconds: float = 0.0
+
+    @property
+    def has_tool_calls(self) -> bool:
+        return bool(self.tool_calls)
+
+    def to_message(self) -> dict[str, Any]:
+        message: dict[str, Any] = {
+            "role": "assistant",
+            "content": self.content,
+        }
+        if self.tool_calls:
+            message["tool_calls"] = self.tool_calls
+        return message
 
 def run_llm(
-    messages: list[dict[str, Any]],
-    model: str,
-    base_url: str,
-    temperature: float = 0.1,
-    max_tokens: int | None = None,
-    connect_timeout: float = 10,
-    inference_timeout: float = 14400,
+        messages: list[dict[str, Any]],
+        model: str,
+        base_url: str,
+        temperature: float = 0.1,
+        max_tokens: int | None = None,
+        connect_timeout: float = 10,
+        inference_timeout: float = 14400,
+        tools: list[dict[str, Any]] | None = None,
+        max_tool_rounds: int | None = 3,
 ) -> LLMResponse:
-    """Return the generated text and any separately supplied reasoning.
-
-    Both timeouts are in seconds. The inference timeout controls how long
-    the client waits between reads from the server.
-
-    Raises:
-        LLMValueError: A request argument is invalid.
-        LLMRequestError: The request failed, timed out, or returned an HTTP error.
-        LLMInferenceError: The response was malformed, empty, or truncated.
-    """
     if not messages:
         raise LLMValueError("At least one message is required.")
     if max_tokens is not None and max_tokens < 1:
         raise LLMValueError("max_tokens must be at least 1.")
     if connect_timeout <= 0 or inference_timeout <= 0:
         raise LLMValueError("Both timeouts must be greater than zero.")
+    if max_tool_rounds is not None and max_tool_rounds < 0:
+        raise LLMValueError("max_tool_rounds must be non-negative.")
 
     api_base = base_url.rstrip("/")
     if not api_base.endswith("/v1"):
@@ -49,6 +60,9 @@ def run_llm(
     }
     if max_tokens is not None:
         payload["max_tokens"] = max_tokens
+
+    if tools is not None:
+        payload["tools"] = tools
 
     log_info(f"Sending request to {endpoint}")
     log_info(
@@ -100,8 +114,37 @@ def run_llm(
             raise LLMInferenceError("LLM response is missing the assistant message.")
 
         content = message.get("content")
-        if not isinstance(content, str) or not content.strip():
-            raise LLMInferenceError("LLM returned no text content.")
+        if content is None:
+            content = ""
+
+        if not isinstance(content, str):
+            raise LLMInferenceError("Expected text content or null.")
+
+        tool_calls = message.get("tool_calls")
+
+        if tool_calls is None:
+            tool_calls = []
+
+        if not isinstance(tool_calls, list):
+            raise LLMInferenceError("Expected tool_calls to be a list.")
+
+        for call in tool_calls:
+            if not isinstance(call, dict):
+                raise LLMInferenceError("Invalid tool call.")
+
+            function = call.get("function")
+
+            if (
+                    call.get("type") != "function"
+                    or not isinstance(call.get("id"), str)
+                    or not isinstance(function, dict)
+                    or not isinstance(function.get("name"), str)
+                    or not isinstance(function.get("arguments"), str)
+            ):
+                raise LLMInferenceError("Malformed function tool call.")
+
+        if not content.strip() and not tool_calls:
+            raise LLMInferenceError("LLM returned neither text nor tool calls.")
 
     except LLMInferenceError as exc:
         log_fail(f"LLM inference failed: {exc}")
@@ -119,5 +162,18 @@ def run_llm(
             f"total={usage.get('total_tokens', 'N/A')}"
         )
 
-    log_success(f"LLM response received, length={len(content)} chars")
-    return LLMResponse(content=content, reasoning=reasoning)
+    log_success(
+        f"LLM response received, length={len(content)} chars, tool_calls={len(tool_calls)}"
+    )
+
+    for call in tool_calls:
+        log_info(f"Tool requested: {call['function']['name']}")
+
+    return LLMResponse(
+        content=content,
+        reasoning=reasoning,
+        tool_calls=tool_calls,
+        finish_reason=choice.get("finish_reason"),
+        usage=usage if isinstance(usage, dict) else {},
+        elapsed_seconds=elapsed,
+    )

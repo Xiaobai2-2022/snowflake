@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "console",
+    "llm-client",
     "pymupdf>=2.2",
     "python-pptx>=1.0.2",
 ]
@@ -16,3 +17,4 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 console = { workspace = true }
+llm-client = { workspace = true }

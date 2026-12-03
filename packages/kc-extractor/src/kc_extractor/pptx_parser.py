@@ -12,7 +12,6 @@ import pymupdf
 
 from .error import ParserLibreOfficeError, ParserRuntimeError, RenderingValueError
 
-
 def shape_parser(
         shapes: Iterable[BaseShape]
 ) -> Iterator[dict]:

@@ -399,6 +399,7 @@ version = "0.1.0"
 source = { editable = "packages/kc-extractor" }
 dependencies = [
     { name = "console" },
+    { name = "llm-client" },
     { name = "pymupdf" },
     { name = "python-pptx" },
 ]
@@ -406,6 +407,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "console", editable = "packages/console" },
+    { name = "llm-client", editable = "packages/llm-client" },
     { name = "pymupdf", specifier = ">=2.2" },
     { name = "python-pptx", specifier = ">=1.0.2" },
 ]

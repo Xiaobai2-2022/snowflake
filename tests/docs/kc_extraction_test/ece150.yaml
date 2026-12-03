@@ -1,0 +1,45 @@
+course:
+  code: ECE150
+  name: Fundamentals of Programming
+  institution: University of Waterloo
+  level: First-year undergraduate
+
+  description: >
+    An introductory programming course covering fundamental 
+    programming concepts, problem-solving techniques, and
+    software development using C++.
+
+  programming_language: C++
+  language_standard: C++11
+
+  student_background:
+    - No prior programming experience is assumed.
+    - Students have a basic mathematical background.
+
+  learning_objectives:
+    - Understand fundamental programming constructs.
+    - Design and implement algorithms.
+    - Understand program execution and memory management.
+    - Develop, test, and debug C++ programs.
+    - Apply programming concepts to solve engineering problems.
+
+  instructional_scope:
+    - Variables and data types
+    - Expressions and operators
+    - Control flow
+    - Functions
+    - Recursion
+    - Arrays
+    - Pointers and references
+    - Dynamic memory management
+    - Classes and objects
+
+  kc_extraction:
+    granularity: fine
+
+    guidelines:
+      - Treat fundamental programming constructs as potential KCs.
+      - Distinguish syntax from underlying programming concepts.
+      - Identify independently assessable skills.
+      - Preserve language-specific semantics.
+      - Avoid assuming advanced programming knowledge.

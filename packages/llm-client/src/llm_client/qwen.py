@@ -3,9 +3,11 @@ from typing import Any
 from .client import LLMResponse, run_llm
 
 def run_qwen3_8_mac(
-    messages: list[dict[str, Any]],
-    temperature: float = 0.0,
-    max_tokens: int | None = None,
+        messages: list[dict[str, Any]],
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        tools: list[dict[str, Any]] | None = None,
+        max_tool_rounds: int | None = 3,
 ) -> LLMResponse:
     """Run Qwen 3.8 27B on the Mac's local Ollama server."""
     return run_llm(
@@ -14,4 +16,6 @@ def run_qwen3_8_mac(
         base_url="http://localhost:11434",
         temperature=temperature,
         max_tokens=max_tokens,
+        tools=tools,
+        max_tool_rounds=max_tool_rounds,
     )
