@@ -63,3 +63,32 @@ def build_messages(
             surrounding_slides=surrounding_slides,
         ),
     ]
+
+def build_tool_messages(
+    tool_call_id: str,
+    records: list[dict[str, Any]],
+    images: list[tuple[int, bytes]],
+) -> list[dict[str, Any]]:
+    messages: list[dict[str, Any]] = [
+        {
+            "role": "tool",
+            "tool_call_id": tool_call_id,
+            "content": json.dumps(records, ensure_ascii=False),
+        }
+    ]
+
+    if images:
+        content = []
+
+        for slide_n, png_bytes in images:
+            content.extend([
+                build_text_content(f"Rendered slide {slide_n}:"),
+                build_image_content(png_bytes),
+            ])
+
+        messages.append({
+            "role": "user",
+            "content": content,
+        })
+
+    return messages

@@ -1,6 +1,9 @@
 class ExtractorError(Exception):
     """Base error for Extractor failures."""
 
+class ExtractorValueError(ExtractorError, ValueError):
+    """Value error for Extractor failures."""
+
 class ParserError(ExtractorError):
     """Base error for pptx Parser failures."""
 

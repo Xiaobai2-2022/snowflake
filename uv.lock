@@ -1025,11 +1025,19 @@ name = "snowflake"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "console" },
     { name = "ipykernel" },
+    { name = "kc-extractor" },
+    { name = "llm-client" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ipykernel", specifier = ">=7.4.0" }]
+requires-dist = [
+    { name = "console", editable = "packages/console" },
+    { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "kc-extractor", editable = "packages/kc-extractor" },
+    { name = "llm-client", editable = "packages/llm-client" },
+]
 
 [[package]]
 name = "stack-data"

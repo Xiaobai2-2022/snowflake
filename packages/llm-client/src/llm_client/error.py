@@ -9,3 +9,9 @@ class LLMRequestError(LLMError):
 
 class LLMInferenceError(LLMError):
     """The server returned malformed, empty, or truncated output."""
+
+class LLMToolError(LLMError):
+    """The LLM tool returned an error."""
+
+class LLMToolValueError(LLMError, ValueError):
+    """Invalid arguments for LLM Tool call."""

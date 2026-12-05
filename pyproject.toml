@@ -6,7 +6,15 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "ipykernel>=7.4.0",
+    "console",
+    "kc-extractor",
+    "llm-client",
 ]
+
+[tool.uv.sources]
+console = { workspace = true }
+kc-extractor = { workspace = true }
+llm-client = { workspace = true }
 
 [project.scripts]
 snowflake = "snowflake:main"
@@ -21,3 +29,4 @@ members = [
     "packages/llm-client",
     "packages/console",
 ]
+
