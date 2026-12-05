@@ -36,6 +36,7 @@ def run_llm(
         max_tokens: int | None = None,
         connect_timeout: float = 10,
         inference_timeout: float = 14400,
+        reasoning_effort: str | None = None,
         tools: list[dict[str, Any]] | None = None,
         max_tool_rounds: int | None = 3,
 ) -> LLMResponse:
@@ -63,6 +64,9 @@ def run_llm(
 
     if tools is not None:
         payload["tools"] = tools
+
+    if reasoning_effort is not None:
+        payload["reasoning_effort"] = reasoning_effort
 
     log_info(f"Sending request to {endpoint}")
     log_info(
