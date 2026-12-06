@@ -2,6 +2,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 import requests
+import json
+import re
 
 from console import log_fail, log_info, log_success
 from .error import LLMInferenceError, LLMRequestError, LLMValueError
@@ -28,6 +30,28 @@ class LLMResponse:
             message["tool_calls"] = self.tool_calls
         return message
 
+    def parse_json(self) -> dict[str, Any]:
+        content = (self.content or "").strip()
+
+        if not content:
+            raise LLMValueError("LLM returned empty content.")
+
+        match = re.fullmatch(
+            r"```(?:json)?\s*(.*?)\s*```",
+            content,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+
+        if match:
+            content = match.group(1).strip()
+
+        data = json.loads(content)
+
+        if not isinstance(data, dict):
+            raise LLMValueError("Expected a JSON object.")
+
+        return data
+
 def run_llm(
         messages: list[dict[str, Any]],
         model: str,
@@ -38,7 +62,6 @@ def run_llm(
         inference_timeout: float = 14400,
         reasoning_effort: str | None = None,
         tools: list[dict[str, Any]] | None = None,
-        max_tool_rounds: int | None = 3,
 ) -> LLMResponse:
     if not messages:
         raise LLMValueError("At least one message is required.")
@@ -46,8 +69,6 @@ def run_llm(
         raise LLMValueError("max_tokens must be at least 1.")
     if connect_timeout <= 0 or inference_timeout <= 0:
         raise LLMValueError("Both timeouts must be greater than zero.")
-    if max_tool_rounds is not None and max_tool_rounds < 0:
-        raise LLMValueError("max_tool_rounds must be non-negative.")
 
     api_base = base_url.rstrip("/")
     if not api_base.endswith("/v1"):

@@ -7,6 +7,7 @@ members = [
     "console",
     "kc-extractor",
     "llm-client",
+    "shared",
     "snowflake",
 ]
 
@@ -402,6 +403,7 @@ dependencies = [
     { name = "llm-client" },
     { name = "pymupdf" },
     { name = "python-pptx" },
+    { name = "shared" },
 ]
 
 [package.metadata]
@@ -410,6 +412,7 @@ requires-dist = [
     { name = "llm-client", editable = "packages/llm-client" },
     { name = "pymupdf", specifier = ">=2.2" },
     { name = "python-pptx", specifier = ">=1.0.2" },
+    { name = "shared", editable = "packages/shared" },
 ]
 
 [[package]]
@@ -1021,22 +1024,37 @@ wheels = [
 ]
 
 [[package]]
+name = "shared"
+version = "0.1.0"
+source = { editable = "packages/shared" }
+dependencies = [
+    { name = "llm-client" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "llm-client", editable = "packages/llm-client" }]
+
+[[package]]
 name = "snowflake"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "console" },
     { name = "ipykernel" },
+    { name = "ipython" },
     { name = "kc-extractor" },
     { name = "llm-client" },
+    { name = "shared" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "console", editable = "packages/console" },
     { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "ipython", specifier = ">=9.19.1" },
     { name = "kc-extractor", editable = "packages/kc-extractor" },
     { name = "llm-client", editable = "packages/llm-client" },
+    { name = "shared", editable = "packages/shared" },
 ]
 
 [[package]]

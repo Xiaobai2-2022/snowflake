@@ -9,11 +9,14 @@ dependencies = [
     "console",
     "kc-extractor",
     "llm-client",
+    "shared",
+    "ipython>=9.19.1",
 ]
 
 [tool.uv.sources]
 console = { workspace = true }
 kc-extractor = { workspace = true }
+shared = { workspace = true }
 llm-client = { workspace = true }
 
 [project.scripts]
@@ -28,5 +31,6 @@ members = [
     "packages/kc-extractor",
     "packages/llm-client",
     "packages/console",
+    "packages/shared",
 ]
 

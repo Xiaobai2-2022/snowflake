@@ -9,6 +9,7 @@ dependencies = [
     "llm-client",
     "pymupdf>=2.2",
     "python-pptx>=1.0.2",
+    "shared",
 ]
 
 [build-system]
@@ -18,3 +19,4 @@ build-backend = "uv_build"
 [tool.uv.sources]
 console = { workspace = true }
 llm-client = { workspace = true }
+shared = { workspace = true }

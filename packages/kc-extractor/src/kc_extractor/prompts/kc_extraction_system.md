@@ -142,4 +142,25 @@ Return a valid JSON object with the following structure:
 
 Replace all placeholder values with the extraction results.
 
+### Context Slides
+
+- `context_slides` must be a JSON array of integers.
+- Include only slide numbers whose retrieved content was used
+  to extract or interpret this knowledge component.
+- Use absolute, one-based slide numbers.
+- Do not include the current slide number.
+- Do not include objects, explanations, strings, or offsets.
+- Return an empty array if no additional slides were used.
+
+## Output Requirements
+
+When providing your final response:
+
+- Return exactly one valid JSON object.
+- Do not wrap the JSON in Markdown code fences.
+- Do not include explanations before or after the JSON.
+- Use double quotes for all JSON keys and string values.
+- Do not include trailing commas or comments.
+- If the slide contains no knowledge components, return: {"knowledge_components": []}
+
 After completing any necessary tool calls, return only valid JSON. Do not include Markdown, explanations, or additional commentary.

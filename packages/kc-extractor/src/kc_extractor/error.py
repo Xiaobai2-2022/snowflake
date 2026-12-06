@@ -18,3 +18,6 @@ class RenderingError(ExtractorError):
 
 class RenderingValueError(RenderingError, ValueError):
     """Value error for Image Render failures."""
+
+class ExtractorRuntimeError(ExtractorError, RuntimeError):
+    """Runtime error for KC Extractor failures."""

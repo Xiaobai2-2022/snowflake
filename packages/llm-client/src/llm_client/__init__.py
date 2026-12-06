@@ -14,6 +14,9 @@ from .build_prompt import (
     build_text_content,
     build_image_content,
 )
+from .client import (
+    LLMResponse,
+)
 
 __all__ = [
     "LLMError",
@@ -26,4 +29,5 @@ __all__ = [
     "build_system_prompt",
     "build_text_content",
     "build_image_content",
+    "LLMResponse",
 ]
